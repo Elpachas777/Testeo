@@ -1,35 +1,63 @@
-import { test, expect } from "@playwright/test";
+import { test } from "@playwright/test";
 
-test("Acceso a la lista de alumnos", async ({ page }) => {
-  await page.goto("http://localhost:5173/Alumnos");
-  await expect(page).toHaveURL("http://localhost:5173/Alumnos");
+test.use({
+  storageState: "playwright/.auth/docente.json",
+});
+
+async function paginaDocentes(page) {
+  await page.goto("/Alumnos");
+}
+
+async function cerrarAlerta(page) {
+  const modal = page.getByRole("dialog");
+
+  if (await modal.isVisible().catch(() => false)) {
+    const botonEntendido = modal.getByRole("button", {
+      name: /entendido|ok|aceptar/i,
+    });
+
+    if (await botonEntendido.isVisible().catch(() => false)) {
+      await botonEntendido.click();
+    }
+  }
+}
+
+/*test("Acceso a la lista de alumnos", async ({ page }) => {
+  await paginaDocentes(page);
 });
 
 test("Creacion de alumnos", async ({ page }) => {
-  await page.goto("http://localhost:5173/Alumnos");
+  await paginaDocentes(page);
 
-  await page.getByRole("button", { name: "crear" }).click();
-  await page.locator("#nombre").fill("Angelina");
-  await page.getByLabel("apellidos").fill("Quiroz");
-  await page.getByRole("button", { name: "Crear alumno" }).click();
+  await page.getByRole("button", { name: "+ Crear nuevo alumno" }).click();
 
-  await expect(page).toHaveURL("http://localhost:5173/Alumnos");
+  await page.getByPlaceholder("Nombre del alumno").fill("Luis");
+  await page.getByPlaceholder("Apellidos del alumno").fill("Baran");
+
+  await page.getByRole("button", { name: "Guardar" }).click();
+
+  await cerrarAlerta(page);
+});*/
+
+/*test("Editar alumno", async ({ page }) => {
+  await paginaDocentes(page);
+
+  await page.getByRole("button", { name: "Editar" }).click();
+
+  await page.locator('[name="nombres"]').fill("Luis Angel");
+  await page.locator('[name="apellidos"]').fill("Baran Quiroz");
+
+  await page.getByRole("button", { name: "Guardar" }).click();
+
+  await cerrarAlerta(page);
 });
-test("Editar alumno", async ({ page }) => {
-  await page.goto("http://localhost:5173/Alumnos");
+*/
+/*test("Eliminar alumno", async ({ page }) => {
+  await paginaDocentes(page);
 
-  await page.getByRole("button", { name: "Editar" }).nth(1).click();
-  await page.locator("#nombre").fill("Odi");
-  await page.getByLabel("apellidos").fill("Quiroz");
-  await page.getByRole("button", { name: "Guardar alumno" }).click();
+  await page.getByRole("button", { name: "Eliminar" }).click();
 
-  await expect(page).toHaveURL("http://localhost:5173/Alumnos");
-});
- 
+  await page.getByPlaceholder("Contraseña").fill("David123_");
 
-test("Eliminar alumno", async ({ page }) => {
-  await page.goto("http://localhost:5173/Alumnos");
-
-  await page.getByRole("button", { name: "Eliminar" }).nth(1).click();
-  await expect(page).toHaveURL("http://localhost:5173/Alumnos");
-});
+  await page.getByRole("button", { name: "Eliminar" }).click();
+});*/

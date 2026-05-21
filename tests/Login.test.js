@@ -46,7 +46,6 @@ test("Inicio de sesión Alumno", async ({ page }) => {
   await expect(page).toHaveURL("/alumno/BA7CM71");
 });
 
-
 test("Datos incorrectos", async ({ page }) => {
   //Ir a la pantalla de inicio de sesión
   await page.goto("/");
@@ -57,13 +56,13 @@ test("Datos incorrectos", async ({ page }) => {
   await page.getByLabel("correo").fill("luis@ana.com");
   await page.locator("#password").fill("12345123");
 
-
   //Se muestra el mensaje de error
   await page.getByRole("button", { name: "Iniciar sesión" }).click();
-  await expect(page.locator('#swal2-html-container')).toHaveText("Credenciales incorrectas");
+  await expect(page.locator("#swal2-html-container")).toHaveText(
+    "Credenciales incorrectas",
+  );
 
   //Se cierra el mensaje de error
-  await page.getByRole('button', { name: "entendido" }).click();
-  await expect(page.locator('.swal2-popup')).not.toBeVisible();
+  await page.getByRole("button", { name: "entendido" }).click();
+  await expect(page.locator(".swal2-popup")).not.toBeVisible();
 });
-
